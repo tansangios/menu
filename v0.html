@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mod Menu FF OB50 - Hoàn Thiện Full</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            user-select: none;
+        }
+        #game-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://www.pinterest.com/pin/785737466271093293#imgViewer');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            animation: bgPulse 4s ease-in-out infinite;
+            z-index: -1;
+        }
+        @keyframes bgPulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ff0000;
+            border-radius: 50%;
+            animation: float 6s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        #logo-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+            background: transparent;
+            overflow: hidden;
+        }
+        #logo-btn img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+        }
+        #logo-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 0 30px rgba(255, 0, 0, 1);
+        }
+        #menu {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.98);
+            border: 3px solid #ff0000;
+            border-radius: 20px;
+            padding: 30px;
+            color: white;
+            text-align: center;
+            min-width: 400px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.8), inset 0 0 30px rgba(255, 0, 0, 0.05);
+            display: none;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            backdrop-filter: blur(15px);
+        }
+        #menu::-webkit-scrollbar {
+            width: 6px;
+        }
+        #menu::-webkit-scrollbar-track {
+            background: #333;
+            border-radius: 3px;
+        }
+        #menu::-webkit-scrollbar-thumb {
+            background: #ff0000;
+            border-radius: 3px;
+        }
+        #menu.show {
+            transform: translate(-50%, -50%) scale(1.02);
+            box-shadow: 0 0 50px rgba(255, 0, 0, 1);
+        }
+        #menu h2 {
+            color: #ff0000;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px #ff0000;
+            font-size: 26px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ff0000; }
+            to { text-shadow: 0 0 20px #ff0000, 0 0 30px #ff0000; }
+        }
+        #status {
+            margin-bottom: 20px;
+            padding: 12px;
+            background: linear-gradient(45deg, rgba(0, 255, 0, 0.2), rgba(0, 200, 0, 0.1));
+            border-radius: 8px;
+            font-size: 14px;
+            color: #00ff00;
+            display: none;
+            border: 1px solid #00ff00;
+        }
+        .section {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 0, 0, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #ff0000;
+        }
+        .section h3 {
+            color: #ff0000;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        select, input[type="file"] {
+            width: 90%;
+            padding: 10px;
+            margin: 5px auto;
+            display: block;
+            background: #333;
+            color: white;
+            border: 1px solid #ff0000;
+            border-radius: 5px;
+        }
+        button {
+            display: block;
+            width: 90%;
+            margin: 6px auto;
+            padding: 14px;
+            background: #333;
+            color: white;
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-size: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+        button:hover::before {
+            left: 100%;
+        }
+        button:hover {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(255, 0, 0, 0.6);
+        }
+        button.active {
+            background: linear-gradient(45deg, #00ff00, #00cc00);
+            color: black;
+            border-color: #00ff00;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.7);
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 20px rgba(0, 255, 0, 0.7); }
+            50% { box-shadow: 0 0 30px rgba(0, 255, 0, 1); }
+            100% { box-shadow: 0 0 20px rgba(0, 255, 0, 0.7); }
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 20;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: #333;
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #ff0000;
+            text-align: center;
+            max-width: 350px;
+            animation: modalSlide 0.4s ease;
+        }
+        @keyframes modalSlide {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .close-modal {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+        .close-modal:hover {
+            background: #cc0000;
+        }
+        #progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #333;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 15px 0;
+            display: none;
+            border: 1px solid #ff0000;
+        }
+        #progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff0000, #ffff00, #00ff00);
+            width: 0%;
+            transition: width 0.8s ease;
+            animation: progressShine 1s linear infinite;
+        }
+        @keyframes progressShine {
+            0% { box-shadow: inset 0 0 0 rgba(255,255,255,0); }
+            50% { box-shadow: inset 0 0 10px rgba(255,255,255,0.5); }
+            100% { box-shadow: inset 0 0 0 rgba(255,255,255,0); }
+        }
+        #version {
+            font-size: 12px;
+            color: #888;
+            margin-top: 20px;
+            opacity: 0.7;
+        }
+        #stats {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-bg"></div>
+    <div id="particles"></div>
+    <button id="logo-btn" onclick="toggleMenu()">
+        <img src="https://static.wikia.nocookie.net/naruto/images/b/bb/Itachi.png/revision/latest/scale-to-width-down/100?cb=20220214112531" alt="Itachi Logo">
+    </button>
+    
+    <div id="menu">
+        <h2>Itachi Mod Menu FF OB50 - Full Edition</h2>
+        <div id="status">Sẵn sàng hack! Chọn game và load config để bắt đầu.</div>
+        
+        <div class="section">
+            <h3>🎮 Chọn Game</h3>
+            <select id="game-select" onchange="updateGame()">
+                <option value="freefire">Free Fire</option>
+                <option value="pubg">PUBG Mobile</option>
+                <option value="codm">Call of Duty Mobile</option>
+            </select>
+        </div>
+        
+        <div class="section">
+            <h3>📁 Load Config File</h3>
+            <input type="file" id="file-upload" accept=".json,.txt" onchange="loadConfig(event)">
+            <button onclick="saveConfig()">Save Config</button>
+        </div>
+        
+        <div id="stats">
+            <p>Stats: Kills: 0 | Headshots: 0% | Rank: Bronze</p>
+        </div>
+        
+        <div class="section">
+            <h3>🎯 Aimbot & Headshot</h3>
+            <button onclick="toggleFeature('aimlock')" id="aimlock">Aimlock OFF</button>
+            <button onclick="toggleFeature('headshot')" id="headshot">Headshot Assist OFF</button>
+            <button onclick="toggleFeature('aimdrag')" id="aimdrag">Aim Drag OFF</button>
+        </div>
+        
+        <div class="section">
+            <h3>👁️ Visuals</h3>
+            <button onclick="toggleFeature('esp')" id="esp">ESP OFF</button>
+            <button onclick="toggleFeature('wallhack')" id="wallhack">Wall Hack OFF</button>
+            <button onclick="toggleFeature('nofog')" id="nofog">No Fog OFF</button>
+            <button onclick="toggleFeature('antenna')" id="antenna">Antenna OFF</button>
+        </div>
+        
+        <div class="section">
+            <h3>🚀 Movement & Misc</h3>
+            <button onclick="toggleFeature('speedhack')" id="speedhack">Speed Hack OFF</button>
+            <button onclick="toggleFeature('bypass')" id="bypass">Bypass Anti-Ban OFF</button>
+            <button onclick="toggleFeature('norecoil')" id="norecoil">No Recoil OFF</button>
+            <button onclick="toggleFeature('unlimitedammo')" id="unlimitedammo">Unlimited Ammo OFF</button>
+        </div>
+        
+        <div id="progress-bar">
+            <div id="progress-fill"></div>
+        </div>
+        <button onclick="closeMenu()">Đóng Menu</button>
+        <div id="version">v3.0 - Itachi Full Edition | Debug: F12</div>
+    </div>
+
+    <div id="notification" class="modal">
+        <div class="modal-content">
+            <p id="notification-text"></p>
+            <button class="close-modal" onclick="closeNotification()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        let features = JSON.parse(localStorage.getItem('ffFeatures')) || {
+            aimlock: false, headshot: false, esp: false, bypass: false,
+            speedhack: false, wallhack: false, nofog: false, aimdrag: false,
+            antenna: false, norecoil: false, unlimitedammo: false
+        };
+        let currentGame = 'freefire';
+        let stats = { kills: 0, headshots: 0, rank: 'Bronze' };
+
+        // Tạo particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Load trạng thái
+        function loadInitialState() {
+            Object.keys(features).forEach(feature => {
+                const btn = document.getElementById(feature);
+                if (btn) {
+                    const status = features[feature] ? ' ON' : ' OFF';
+                    btn.textContent = feature.charAt(0).toUpperCase() + feature.slice(1).replace(/([A-Z])/g, ' $1') + status;
+                    if (features[feature]) btn.classList.add('active');
+                }
+            });
+            updateStatus();
+            document.getElementById('stats').innerHTML = `<p>Stats (${currentGame}): Kills: ${stats.kills} | Headshots: ${stats.headshots}% | Rank: ${stats.rank}</p>`;
+            console.log('Full Menu loaded. Game:', currentGame);
+        }
+        loadInitialState();
+
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            const isHidden = menu.style.display === 'none' || menu.style.display === '';
+            menu.style.display = isHidden ? 'block' : 'none';
+            if (!isHidden) {
+                menu.classList.add('show');
+                setTimeout(() => menu.classList.remove('show'), 400);
+            }
+            console.log('Itachi Menu toggled');
+        }
+
+        function closeMenu() {
+            document.getElementById('menu').style.display = 'none';
+        }
+
+        function toggleFeature(feature) {
+            features[feature] = !features[feature];
+            const btn = document.getElementById(feature);
+            if (btn) {
+                const displayName = feature.charAt(0).toUpperCase() + feature.slice(1).replace(/([A-Z])/g, ' $1');
+                btn.textContent = features[feature] ? `${displayName} ON` : `${displayName} OFF`;
+                btn.classList.toggle('active');
+            }
+            localStorage.setItem('ffFeatures', JSON.stringify(features));
+            
+            // Update stats demo
+            if (features[feature] && feature === 'headshot') stats.headshots += 10;
+            if (features.headshot) stats.kills += 1;
+            document.getElementById('stats').innerHTML = `<p>Stats (${currentGame}): Kills: ${stats.kills} | Headshots: ${stats.headshots}% | Rank: ${stats.rank}</p>`;
+            
+            // Progress và notify
+            showProgress();
+            showNotification(`${feature.toUpperCase()} ${features[feature] ? 'ON - Itachi Power Activated!' : 'OFF'} (Full Effect)`);
+            updateStatus();
+            playToggleSound();
+        }
+
+        function updateGame() {
+            currentGame = document.getElementById('game-select').value;
+            console.log('Game switched to:', currentGame);
+            showNotification(`Switched to ${currentGame.toUpperCase()} Mode!`);
+            // Reset stats for new game
+            stats = { kills: 0, headshots: 0, rank: 'Bronze' };
+            loadInitialState();
+        }
+
+        function loadConfig(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const config = JSON.parse(e.target.result);
+                        Object.assign(features, config.features || {});
+                        loadInitialState();
+                        showNotification('Config loaded successfully! Itachi approves.');
+                    } catch (err) {
+                        showNotification('Invalid config file. Try JSON format.');
+                    }
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        function saveConfig() {
+            const config = { features, game: currentGame, stats };
+            const blob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `itachi-${currentGame}-config.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showNotification('Config saved! Share with friends.');
+        }
+
+        function showProgress() {
+            const progressBar = document.getElementById('progress-bar');
+            const progressFill = document.getElementById('progress-fill');
+            progressBar.style.display = 'block';
+            progressFill.style.width = '0%';
+            let width = 0;
+            const interval = setInterval(() => {
+                width += Math.random() * 15 + 5;
+                if (width >= 100) {
+                    width = 100;
+                    clearInterval(interval);
+                    setTimeout(() => progressBar.style.display = 'none', 500);
+                } else {
+                    progressFill.style.width = width + '%';
+                }
+            }, 100);
+        }
+
+        function updateStatus() {
+            const activeCount = Object.values(features).filter(Boolean).length;
+            const status = document.getElementById('status');
+            if (activeCount > 0) {
+                status.textContent = `${activeCount}/12 tính năng Itachi đang hoạt động! (${currentGame})`;
+                status.style.display = 'block';
+            } else {
+                status.style.display = 'none';
+            }
+        }
+
+        function showNotification(message) {
+            document.getElementById('notification-text').textContent = message;
+            document.getElementById('notification').style.display = 'flex';
+        }
+
+        function closeNotification() {
+            document.getElementById('notification').style.display = 'none';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMenu();
+            if (e.key === 'F1') toggleMenu();
+            if (e.key === 'F12') showNotification('Itachi Debug: Console open - Full logs available.');
+        });
+
+        function playToggleSound() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.frequency.value = 900; // Itachi tone
+                gainNode.gain.setValueAtTime(0.4, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.3);
+            } catch (e) {
+                console.warn('Sound failed:', e);
+            }
+        }
+
+        // Auto-save
+        setInterval(() => localStorage.setItem('ffFeatures', JSON.stringify(features)), 10000);
+
+        window.addEventListener('load', () => {
+            console.log('=== ITACHI FULL MOD MENU ===');
+            console.log('Features:', features);
+            console.log('Game:', currentGame);
+            console.log('Hotkeys: F1 Toggle, ESC Close, F12 Debug');
+            console.log('Logo loaded from scaled image for faster mobile load.');
+            console.log('============================');
+        });
+    </script>
+</body>
+</html>
